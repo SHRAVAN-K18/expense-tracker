@@ -8,10 +8,10 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-/* 👤 Get user id from session */
+
 $user_id = $_SESSION['user_id'];
 
-/* 🔍 Fetch username */
+
 $sql = "SELECT username FROM users WHERE id='$user_id'";
 $result = $conn->query($sql);
 

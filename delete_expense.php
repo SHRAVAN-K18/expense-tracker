@@ -13,7 +13,7 @@ if (!isset($_GET['id'])) {
 $id = $_GET['id'];
 $user_id = $_SESSION['user_id'];
 
-/* 🔥 IMPORTANT: delete only user's data */
+
 $sql = "DELETE FROM expenses WHERE id='$id' AND user_id='$user_id'";
 
 if ($conn->query($sql)) {

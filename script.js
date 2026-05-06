@@ -3,7 +3,7 @@ const list = document.getElementById("expense-list");
 const totalEl = document.getElementById("total-amount");
 const filter = document.getElementById("filter-category");
 
-/* 🔐 CHECK LOGIN + GET USER */
+
 fetch("get_user.php")
 .then(res => res.text())
 .then(name => {
@@ -14,7 +14,7 @@ fetch("get_user.php")
     }
 });
 
-/* ➕ ADD EXPENSE */
+
 form.addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -30,13 +30,13 @@ form.addEventListener("submit", function(e) {
     })
     .then(res => res.text())
     .then(response => {
-        console.log("ADD:", response); // debug
+        console.log("ADD:", response); 
         form.reset();
         loadExpenses();
     });
 });
 
-/* 📥 LOAD EXPENSES */
+
 function loadExpenses() {
     fetch("get_expense.php")
     .then(res => res.json())
@@ -45,7 +45,7 @@ function loadExpenses() {
     });
 }
 
-/* 📊 DISPLAY TABLE */
+
 function display(data) {
     list.innerHTML = "";
     let total = 0;
@@ -71,14 +71,14 @@ function display(data) {
     totalEl.textContent = total.toFixed(2);
 }
 
-/* ❌ DELETE EXPENSE */
+
 function deleteExpense(id) {
     if (!confirm("Delete this expense?")) return;
 
     fetch("delete_expense.php?id=" + id)
     .then(res => res.text())
     .then(response => {
-        console.log("DELETE:", response); // debug
+        console.log("DELETE:", response); 
 
         if (response === "success") {
             loadExpenses();
@@ -88,7 +88,7 @@ function deleteExpense(id) {
     });
 }
 
-/* 🔍 FILTER */
+
 filter.addEventListener("change", function() {
     fetch("get_expense.php")
     .then(res => res.json())
@@ -102,10 +102,10 @@ filter.addEventListener("change", function() {
     });
 });
 
-/* 🚪 LOGOUT */
+
 function logout() {
     window.location.href = "logout.php";
 }
 
-/* 🚀 INITIAL LOAD */
+
 loadExpenses();

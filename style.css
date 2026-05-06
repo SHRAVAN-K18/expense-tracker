@@ -3,7 +3,7 @@ body {
     margin: 0;
     color: #333;
 
-    /* Smooth gradient */
+
     background: linear-gradient(
         135deg,
         #667eea 0%,
@@ -23,7 +23,7 @@ body {
     font-size: 18px;
 }
 
-/* Noise overlay (removes gradient banding) */
+
 body::before {
     content: "";
     position: fixed;
@@ -33,7 +33,7 @@ body::before {
     pointer-events: none;
 }
 
-/* Container */
+
 .container {
     width: min(95%, 1200px);
     margin: 40px auto;
@@ -43,14 +43,14 @@ body::before {
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
 
-/* Heading */
+
 h1 {
     text-align: center;
     color: #444;
     font-size: 28px;
 }
 
-/* Form */
+
 form {
     display: flex;
     flex-wrap: wrap;
@@ -67,7 +67,7 @@ input, select {
     font-size: 15px;
 }
 
-/* Button */
+
 button {
     background: #667eea;
     color: white;
@@ -84,7 +84,7 @@ button:hover {
     transform: scale(1.05);
 }
 
-/* Card */
+
 .card {
     background: #fafafa;
     padding: 20px;
@@ -92,7 +92,7 @@ button:hover {
     overflow-x: auto;
 }
 
-/* Table */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -114,7 +114,7 @@ tr:nth-child(even) {
     background: #f2f2f2;
 }
 
-/* Action buttons */
+
 .delete-btn {
     background: red;
     margin-left: 5px;
@@ -124,20 +124,20 @@ tr:nth-child(even) {
     background: orange;
 }
 
-/* Total */
+
 h2 {
     text-align: right;
     color: #333;
     font-size: 20px;
 }
 
-/* Filter */
+
 .filter {
     margin-top: 20px;
     text-align: right;
 }
 
-/* Smooth animation */
+
 tr {
     transition: all 0.3s ease;
 }
@@ -145,10 +145,6 @@ tr {
 tr:hover {
     transform: scale(1.01);
 }
-
-/* ============================= */
-/* 📱 MOBILE */
-/* ============================= */
 
 @media (max-width: 768px) {
 
@@ -178,9 +174,6 @@ tr:hover {
     }
 }
 
-/* ============================= */
-/* 📱 SMALL DEVICES */
-/* ============================= */
 
 @media (max-width: 480px) {
 
@@ -198,9 +191,7 @@ tr:hover {
     }
 }
 
-/* ============================= */
-/* 💻 BIG SCREENS */
-/* ============================= */
+
 
 @media (min-width: 1400px) {
 
