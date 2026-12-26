@@ -1,6 +1,6 @@
 # Expense Tracker
 
-Add expenses, filter them by category and see the total. Each user has their own login and data.
+Track spending by month, with a category breakdown, monthly budget, search, editing and CSV export. Each user has their own login and data.
 
 ## Tech used
 

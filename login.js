@@ -16,7 +16,7 @@ loginForm.addEventListener("submit", async function(e) {
     button.disabled = false;
 
     if (error) {
-        errorMsg.textContent = "❌ " + error.message;
+        errorMsg.textContent = error.message;
     } else {
         window.location.href = "index.html";
     }

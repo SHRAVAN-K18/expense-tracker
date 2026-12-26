@@ -20,12 +20,12 @@ signupForm.addEventListener("submit", async function(e) {
     button.disabled = false;
 
     if (error) {
-        message.textContent = "❌ " + error.message;
+        message.textContent = error.message;
     } else if (data.session) {
         // Email confirmation is off, so the user is already logged in.
         window.location.href = "index.html";
     } else {
         signupForm.reset();
-        message.textContent = "✅ Check your email to confirm your account, then log in.";
+        message.textContent = "Check your email to confirm your account, then log in.";
     }
 });

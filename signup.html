@@ -1,78 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sign Up</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-
-            background: linear-gradient(135deg, #667eea, #764ba2);
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .box {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-            padding: 30px;
-            border-radius: 10px;
-            width: 300px;
-            text-align: center;
-            color: white;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: none;
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            background: white;
-            color: #667eea;
-            border: none;
-            cursor: pointer;
-        }
-
-        a {
-            color: #fff;
-            font-size: 12px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up - Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500&display=swap">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
-
 <body>
+    <main class="auth">
+        <h1>Create an account</h1>
+        <p class="intro">Only you can see the expenses you add.</p>
 
-<div class="box">
-    <h2>Create Account</h2>
+        <form id="signupForm">
+            <label>Username
+                <input type="text" name="username" maxlength="50" autocomplete="username" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Password (at least 6 characters)
+                <input type="password" name="password" minlength="6" autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="primary">Create account</button>
+        </form>
 
-    <form id="signupForm">
-        <input type="text" name="username" placeholder="Username" maxlength="50" required>
-        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-        <input type="password" name="password" placeholder="Password (min 6 characters)" minlength="6" required>
+        <p id="message" class="message" role="alert"></p>
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+    </main>
 
-        <button type="submit">Sign Up</button>
-    </form>
-
-    <p id="message"></p>
-
-    <p><a href="login.html">Already have account? Login</a></p>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script src="supabase-client.js"></script>
-<script src="signup.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+    <script src="supabase-client.js?v=2"></script>
+    <script src="signup.js?v=2"></script>
 </body>
 </html>
