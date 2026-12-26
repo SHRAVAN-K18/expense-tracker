@@ -102,6 +102,7 @@ function renderOverview() {
     $("period-label").textContent = month
         ? month.toLocaleDateString("en-IN", { month: "long", year: "numeric" })
         : "All time";
+    $("period-label").classList.toggle("all", !month);
     $("prev-month").hidden = $("next-month").hidden = !month;
     $("toggle-all").textContent = month ? "All time" : "By month";
     $("total-amount").textContent = money(total);
@@ -152,12 +153,12 @@ function renderList() {
     $("expense-list").replaceChildren(...rows.map(e => {
         const row = element("tr");
 
-        const edit = element("button", "quiet", "Edit");
+        const edit = element("button", "small", "Edit");
         edit.type = "button";
         edit.setAttribute("aria-label", "Edit " + e.name);
         edit.addEventListener("click", () => openEdit(e));
 
-        const remove = element("button", "quiet", "Delete");
+        const remove = element("button", "small danger", "Delete");
         remove.type = "button";
         remove.setAttribute("aria-label", "Delete " + e.name);
         remove.addEventListener("click", () => deleteExpense(e));
