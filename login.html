@@ -109,7 +109,7 @@
 
     
     <form id="loginForm">
-        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
         <input type="password" name="password" placeholder="Password" required>
 
         <button type="submit">Login</button>
@@ -129,6 +129,8 @@
 </div>
 
 <!-- LOGIN JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="supabase-client.js"></script>
 <script src="login.js"></script>
 
 </body>

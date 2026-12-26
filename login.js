@@ -1,23 +1,23 @@
-document.getElementById("loginForm").addEventListener("submit", function(e) {
+const loginForm = document.getElementById("loginForm");
+const errorMsg = document.getElementById("error-msg");
+
+loginForm.addEventListener("submit", async function(e) {
     e.preventDefault();
+    errorMsg.textContent = "";
 
-    const username = document.querySelector('input[name="username"]').value;
-    const password = document.querySelector('input[name="password"]').value;
+    const button = loginForm.querySelector("button");
+    button.disabled = true;
 
-    const data = new FormData();
-    data.append("username", username);
-    data.append("password", password);
-
-    fetch("login.php", {
-        method: "POST",
-        body: data
-    })
-    .then(res => res.text())
-    .then(response => {
-        if (response.includes("Invalid")) {
-            document.getElementById("error-msg").textContent = "❌ Invalid username or password";
-        } else {
-            window.location.href = "index.html";
-        }
+    const { error } = await db.auth.signInWithPassword({
+        email: loginForm.elements.email.value.trim(),
+        password: loginForm.elements.password.value
     });
+
+    button.disabled = false;
+
+    if (error) {
+        errorMsg.textContent = "❌ " + error.message;
+    } else {
+        window.location.href = "index.html";
+    }
 });

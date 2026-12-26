@@ -4,45 +4,60 @@ const totalEl = document.getElementById("total-amount");
 const filter = document.getElementById("filter-category");
 
 
-fetch("get_user.php")
-.then(res => res.text())
-.then(name => {
-    if (!name || name === "") {
+async function init() {
+    const { data: { session } } = await db.auth.getSession();
+
+    if (!session) {
         window.location.href = "login.html";
-    } else {
-        document.getElementById("user-name").textContent = name;
+        return;
     }
-});
+
+    document.getElementById("user-name").textContent =
+        session.user.user_metadata.username || session.user.email;
+
+    loadExpenses();
+}
 
 
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    const data = new FormData();
-    data.append("name", document.getElementById("expense-name").value);
-    data.append("amount", document.getElementById("expense-amount").value);
-    data.append("category", document.getElementById("expense-category").value);
-    data.append("date", document.getElementById("expense-date").value);
-
-    fetch("add_expense.php", {
-        method: "POST",
-        body: data
-    })
-    .then(res => res.text())
-    .then(response => {
-        console.log("ADD:", response); 
-        form.reset();
-        loadExpenses();
+    // user_id is filled in by the database from the logged-in user.
+    const { error } = await db.from("expenses").insert({
+        name: document.getElementById("expense-name").value,
+        amount: document.getElementById("expense-amount").value,
+        category: document.getElementById("expense-category").value,
+        date: document.getElementById("expense-date").value
     });
+
+    if (error) {
+        alert("❌ Could not add expense: " + error.message);
+        return;
+    }
+
+    form.reset();
+    loadExpenses();
 });
 
 
-function loadExpenses() {
-    fetch("get_expense.php")
-    .then(res => res.json())
-    .then(data => {
-        display(data);
-    });
+async function loadExpenses() {
+    let query = db.from("expenses")
+        .select("id, name, amount, category, date")
+        .order("date", { ascending: false })
+        .order("id", { ascending: false });
+
+    if (filter.value !== "All") {
+        query = query.eq("category", filter.value);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+        alert("❌ Could not load expenses: " + error.message);
+        return;
+    }
+
+    display(data);
 }
 
 
@@ -51,19 +66,24 @@ function display(data) {
     let total = 0;
 
     data.forEach(exp => {
-        total += parseFloat(exp.amount);
+        total += Number(exp.amount);
 
         const row = document.createElement("tr");
 
-        row.innerHTML = `
-            <td>${exp.name}</td>
-            <td>₹${exp.amount}</td>
-            <td>${exp.category}</td>
-            <td>${exp.date}</td>
-            <td>
-                <button onclick="deleteExpense(${exp.id})">Delete</button>
-            </td>
-        `;
+        // textContent (not innerHTML) so expense names can't inject HTML.
+        [exp.name, "₹" + Number(exp.amount).toFixed(2), exp.category, exp.date].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const button = document.createElement("button");
+        button.textContent = "Delete";
+        button.addEventListener("click", () => deleteExpense(exp.id));
+
+        const action = document.createElement("td");
+        action.appendChild(button);
+        row.appendChild(action);
 
         list.appendChild(row);
     });
@@ -72,40 +92,27 @@ function display(data) {
 }
 
 
-function deleteExpense(id) {
+async function deleteExpense(id) {
     if (!confirm("Delete this expense?")) return;
 
-    fetch("delete_expense.php?id=" + id)
-    .then(res => res.text())
-    .then(response => {
-        console.log("DELETE:", response); 
+    const { error } = await db.from("expenses").delete().eq("id", id);
 
-        if (response === "success") {
-            loadExpenses();
-        } else {
-            alert("❌ Delete failed");
-        }
-    });
+    if (error) {
+        alert("❌ Delete failed: " + error.message);
+        return;
+    }
+
+    loadExpenses();
 }
 
 
-filter.addEventListener("change", function() {
-    fetch("get_expense.php")
-    .then(res => res.json())
-    .then(data => {
-        if (this.value === "All") {
-            display(data);
-        } else {
-            const filtered = data.filter(e => e.category === this.value);
-            display(filtered);
-        }
-    });
-});
+filter.addEventListener("change", loadExpenses);
 
 
-function logout() {
-    window.location.href = "logout.php";
+async function logout() {
+    await db.auth.signOut({ scope: "local" });
+    window.location.href = "login.html";
 }
 
 
-loadExpenses();
+init();
