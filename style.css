@@ -235,3 +235,11 @@ dialog form { display: grid; gap: 16px; }
     .topbar h1 { white-space: nowrap; }
     #user-name { display: none; }
 }
+
+/* Password field with its Show/Hide button */
+.field { display: grid; gap: 6px; }
+.password { display: flex; gap: 8px; }
+.password input { flex: 1; }
+.auth .password button { width: 64px; height: 42px; margin-top: 0; }
+/* Edge adds its own reveal icon; hide it so there is only one control. */
+.password input::-ms-reveal { display: none; }

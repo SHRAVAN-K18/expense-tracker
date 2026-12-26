@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500&display=swap">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <main class="auth">
@@ -21,9 +21,13 @@
             <label>Email
                 <input type="email" name="email" autocomplete="email" required>
             </label>
-            <label>Password (at least 6 characters)
-                <input type="password" name="password" minlength="6" autocomplete="new-password" required>
-            </label>
+            <div class="field">
+                <label for="password">Password (at least 6 characters)</label>
+                <div class="password">
+                    <input type="password" id="password" name="password" minlength="6" autocomplete="new-password" required>
+                    <button type="button" class="small" id="toggle-password" aria-label="Show password">Show</button>
+                </div>
+            </div>
             <button type="submit" class="primary">Create account</button>
         </form>
 
@@ -33,7 +37,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
     <script src="background.js?v=3"></script>
+    <script src="password-toggle.js?v=4"></script>
     <script src="supabase-client.js?v=2"></script>
-    <script src="signup.js?v=2"></script>
+    <script src="signup.js?v=4"></script>
 </body>
 </html>

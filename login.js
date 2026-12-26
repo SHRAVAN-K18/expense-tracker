@@ -5,7 +5,7 @@ loginForm.addEventListener("submit", async function(e) {
     e.preventDefault();
     errorMsg.textContent = "";
 
-    const button = loginForm.querySelector("button");
+    const button = loginForm.querySelector("[type=submit]");
     button.disabled = true;
 
     const { error } = await db.auth.signInWithPassword({

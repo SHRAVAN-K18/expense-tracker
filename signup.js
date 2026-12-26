@@ -5,7 +5,7 @@ signupForm.addEventListener("submit", async function(e) {
     e.preventDefault();
     message.textContent = "";
 
-    const button = signupForm.querySelector("button");
+    const button = signupForm.querySelector("[type=submit]");
     button.disabled = true;
 
     const { data, error } = await db.auth.signUp({
