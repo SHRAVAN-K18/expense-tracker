@@ -236,10 +236,29 @@ dialog form { display: grid; gap: 16px; }
     #user-name { display: none; }
 }
 
-/* Password field with its Show/Hide button */
+/* Password field with an eye button inside it */
 .field { display: grid; gap: 6px; }
-.password { display: flex; gap: 8px; }
-.password input { flex: 1; }
-.auth .password button { width: 64px; height: 42px; margin-top: 0; }
-/* Edge adds its own reveal icon; hide it so there is only one control. */
+.password { position: relative; }
+.password input { padding-right: 46px; }
+.auth .password button {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--muted);
+}
+.auth .password button:hover { color: var(--ink); }
+.password svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.password .slash { display: none; }
+.password .showing .slash { display: inline; }
+/* Edge adds its own eye; hide it so there is only one. */
 .password input::-ms-reveal { display: none; }
+
+.auth .link + .link { margin-top: 12px; }

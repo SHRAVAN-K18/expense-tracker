@@ -26,9 +26,11 @@ for example GitHub Pages (Settings > Pages > Deploy from a branch > `main` / roo
 In the Supabase dashboard:
 
 1. Authentication > URL Configuration: set the Site URL to the hosted address, and add
-   `<hosted address>/index.html` to the redirect URLs.
-2. Authentication > Sign In / Providers > Email: Supabase's built-in email service only sends to
-   members of your Supabase organization. Either set up custom SMTP, or turn off "Confirm email".
+   `<hosted address>/**` to the redirect URLs. Password reset links need this.
+2. Authentication > Emails > SMTP Settings: set up custom SMTP. The built-in email service only
+   sends to members of your Supabase organization, so other users would not get reset emails.
+3. Authentication > Sign In / Providers > Email: without custom SMTP, turn off "Confirm email",
+   or new users cannot sign up.
 
 To use a different Supabase project, run the SQL in `supabase/migrations` there and update
 `supabase-client.js`.
